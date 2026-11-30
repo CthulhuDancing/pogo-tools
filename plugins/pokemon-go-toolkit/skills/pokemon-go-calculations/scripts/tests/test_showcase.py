@@ -76,6 +76,85 @@ class ShowcaseScoreTests(unittest.TestCase):
                 is_xxl=True,
             )
 
+    def test_zero_weight_exact_scores_zero_weight_points(self):
+        result = calculate_showcase_score(
+            height_m=0.5,
+            weight_kg=0,
+            mean_height_m=0.5,
+            mean_weight_kg=0.1,
+            xxl_height_class=1.75,
+            iv_sum=45,
+            is_xxl=False,
+        )
+        self.assertEqual(result.weight_points, 0.0)
+        self.assertGreater(result.height_points, 0.0)
+        self.assertAlmostEqual(result.iv_points, 50.0)
+
+    def test_displayed_zero_weight_clamps_lower_bound_to_zero(self):
+        result = calculate_displayed_showcase_range(
+            displayed_height_m=0.30,
+            displayed_weight_kg=0.00,
+            mean_height_m=0.30,
+            mean_weight_kg=0.10,
+            xxl_height_class=1.75,
+            iv_sum=30,
+            is_xxl=False,
+        )
+        self.assertEqual(result.weight_interval_kg, (0.0, 0.005))
+        self.assertEqual(result.minimum.weight_points, 0.0)
+        self.assertEqual(result.estimate.weight_points, 0.0)
+        self.assertGreater(result.maximum.weight_points, 0.0)
+        self.assertLess(result.minimum.total, result.estimate.total)
+        self.assertLess(result.estimate.total, result.maximum.total)
+
+    def test_displayed_near_zero_weight_clamps_when_below_half_resolution(self):
+        result = calculate_displayed_showcase_range(
+            displayed_height_m=0.10,
+            displayed_weight_kg=0.01,
+            mean_height_m=0.10,
+            mean_weight_kg=0.10,
+            xxl_height_class=1.75,
+            iv_sum=30,
+            is_xxl=False,
+            weight_resolution_kg=0.02,
+        )
+        self.assertEqual(result.weight_interval_kg, (0.0, 0.02))
+        self.assertEqual(result.minimum.weight_points, 0.0)
+        self.assertGreater(result.estimate.weight_points, 0.0)
+        self.assertGreater(result.maximum.weight_points, result.estimate.weight_points)
+
+    def test_rejects_negative_measurements_and_nonpositive_means(self):
+        with self.assertRaises(ValueError):
+            calculate_showcase_score(
+                height_m=1.0,
+                weight_kg=-0.01,
+                mean_height_m=1.0,
+                mean_weight_kg=1.0,
+                xxl_height_class=1.75,
+                iv_sum=30,
+                is_xxl=False,
+            )
+        with self.assertRaises(ValueError):
+            calculate_displayed_showcase_range(
+                displayed_height_m=1.0,
+                displayed_weight_kg=-0.01,
+                mean_height_m=1.0,
+                mean_weight_kg=1.0,
+                xxl_height_class=1.75,
+                iv_sum=30,
+                is_xxl=False,
+            )
+        with self.assertRaises(ValueError):
+            calculate_showcase_score(
+                height_m=1.0,
+                weight_kg=1.0,
+                mean_height_m=1.0,
+                mean_weight_kg=0.0,
+                xxl_height_class=1.75,
+                iv_sum=30,
+                is_xxl=False,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

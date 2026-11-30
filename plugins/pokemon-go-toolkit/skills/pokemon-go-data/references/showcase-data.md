@@ -1,6 +1,6 @@
 # Showcase and size data
 
-Use this profile for Pokemon GO showcases, specimen size evaluation, XXS/XXL reasoning, height/weight distributions, and future deterministic showcase-score calculations.
+Use this profile for Pokemon GO showcases, specimen size evaluation, XXS/XXL reasoning, height/weight distributions, and deterministic showcase-score calculations.
 
 ## Preferred routing
 

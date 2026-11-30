@@ -18,6 +18,13 @@ class PowerUpCostTests(unittest.TestCase):
         self.assertEqual(cost.candy, 406)
         self.assertEqual(cost.candy_xl, 360)
 
+    def test_purified_level_1_to_50_totals(self):
+        cost = calculate_power_up_cost(1, 50, form=PowerUpForm.PURIFIED)
+        self.assertEqual(cost.power_ups, 98)
+        self.assertEqual(cost.stardust, 468000)
+        self.assertEqual(cost.candy, 294)
+        self.assertEqual(cost.candy_xl, 272)
+
     def test_lucky_halves_stardust_only(self):
         regular = calculate_power_up_cost(20, 40)
         lucky = calculate_power_up_cost(20, 40, lucky=True)

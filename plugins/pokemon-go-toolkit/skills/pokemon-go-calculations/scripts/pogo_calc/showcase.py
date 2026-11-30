@@ -43,6 +43,13 @@ def _decimal(name: str, value: int | float | str | Decimal) -> Decimal:
     return result
 
 
+def _nonnegative(name: str, value: int | float | str | Decimal) -> Decimal:
+    result = _decimal(name, value)
+    if result < 0:
+        raise ValueError(f"{name} must be greater than or equal to 0")
+    return result
+
+
 def _positive(name: str, value: int | float | str | Decimal) -> Decimal:
     result = _decimal(name, value)
     if result <= 0:
@@ -120,8 +127,8 @@ def calculate_showcase_score(
     if not isinstance(is_xxl, bool):
         raise TypeError("is_xxl must be a boolean")
 
-    h = _positive("height_m", height_m)
-    w = _positive("weight_kg", weight_kg)
+    h = _nonnegative("height_m", height_m)
+    w = _nonnegative("weight_kg", weight_kg)
     mean_h = _positive("mean_height_m", mean_height_m)
     mean_w = _positive("mean_weight_kg", mean_weight_kg)
     xxl_class = _validate_xxl_class(xxl_height_class)
@@ -166,8 +173,8 @@ def calculate_displayed_showcase_range(
     extrema occur at the corresponding measurement bounds.
     """
 
-    display_h = _positive("displayed_height_m", displayed_height_m)
-    display_w = _positive("displayed_weight_kg", displayed_weight_kg)
+    display_h = _nonnegative("displayed_height_m", displayed_height_m)
+    display_w = _nonnegative("displayed_weight_kg", displayed_weight_kg)
     height_res = _positive("height_resolution_m", height_resolution_m)
     weight_res = _positive("weight_resolution_kg", weight_resolution_kg)
 
