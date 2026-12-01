@@ -97,5 +97,5 @@ If the missing information changes the answer substantially and cannot be bounde
 The bundled unit tests live under `scripts/tests/`. Run them when modifying calculator code:
 
 ```bash
-PYTHONPATH=scripts python -m unittest discover -s scripts/tests -v
+python -m unittest discover -s scripts/tests -t scripts -v
 ```

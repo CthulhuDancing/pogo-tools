@@ -81,6 +81,61 @@ class IVRankEntry:
     endpoint: LeagueEndpoint
 
 
+@dataclass(frozen=True, slots=True)
+class StatDelta:
+    attack: float
+    defense: float
+    stamina: float
+    hp: int
+    stat_product: float
+    stat_product_percent: float
+
+
+@dataclass(frozen=True, slots=True)
+class IVRankEvaluation:
+    eligible: bool
+    reason: str | None = None
+    message: str | None = None
+    entry: IVRankEntry | None = None
+    rank_one: IVRankEntry | None = None
+    delta_from_rank_one: StatDelta | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class IVSearchCandidate:
+    search_rank: int
+    global_rank: int
+    percentile: float
+    stat_product_percent: float
+    ivs: IVs
+    endpoint: LeagueEndpoint
+
+
+@dataclass(frozen=True, slots=True)
+class IVSearchSummary:
+    candidate_count: int
+    pool_candidate_count: int
+    pool_rank_one: IVRankEntry | None = None
+    stat_product_min: float | None = None
+    stat_product_max: float | None = None
+    stat_product_percent_min: float | None = None
+    stat_product_percent_max: float | None = None
+    global_rank_best: int | None = None
+    global_rank_worst: int | None = None
+    cp_min: int | None = None
+    cp_max: int | None = None
+    level_min: float | None = None
+    level_max: float | None = None
+    best: IVSearchCandidate | None = None
+    worst: IVSearchCandidate | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class IVSearchResult:
+    summary: IVSearchSummary
+    top: tuple[IVSearchCandidate, ...]
+
+
 class PowerUpForm(str, Enum):
     NORMAL = "normal"
     SHADOW = "shadow"

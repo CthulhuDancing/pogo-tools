@@ -61,7 +61,7 @@ Examples:
 
 - base stats + IVs + CP cap -> league endpoint or IV rank;
 - current level + target level + form state -> power-up cost;
-- future showcase size constants + specimen measurements -> showcase calculation;
+- showcase size constants + specimen measurements -> showcase calculation;
 - future combat move parameters + attacker/defender stats -> damage or breakpoint calculation.
 
 ## Network-runtime rule

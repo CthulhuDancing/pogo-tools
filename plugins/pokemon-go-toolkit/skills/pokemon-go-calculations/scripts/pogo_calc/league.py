@@ -58,14 +58,25 @@ def find_league_endpoint(
     if high < low:
         raise ValueError("max_level must be greater than or equal to min_level")
 
-    for level in reversed(iter_levels(low, high)):
-        calculation = calculate_at_level(base_stats, ivs, level)
-        if calculation.cp <= cap:
-            return LeagueEndpoint(
-                cap=cap,
-                level=level,
-                cp=calculation.cp,
-                headroom=cap - calculation.cp,
-                stats=calculation.stats,
-            )
-    return None
+    levels = iter_levels(low, high)
+    if calculate_cp(base_stats, ivs, levels[0]) > cap:
+        return None
+
+    left = 0
+    right = len(levels) - 1
+    while left < right:
+        mid = (left + right + 1) // 2
+        if calculate_cp(base_stats, ivs, levels[mid]) <= cap:
+            left = mid
+        else:
+            right = mid - 1
+
+    winning_level = levels[left]
+    calculation = calculate_at_level(base_stats, ivs, winning_level)
+    return LeagueEndpoint(
+        cap=cap,
+        level=winning_level,
+        cp=calculation.cp,
+        headroom=cap - calculation.cp,
+        stats=calculation.stats,
+    )
